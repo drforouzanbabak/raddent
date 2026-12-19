@@ -523,13 +523,9 @@ export function HomeContent() {
               </p>
             </div>
             <Button asChild variant="outline">
-              <Link
-                href="https://www.facebook.com/FogorvosDentist/reviews"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FacebookIcon className="mr-1 size-4" />
+              <Link href="/reviews">
                 {t.home.seeAllReviews}
+                <ArrowRight className="ml-1 size-4" />
               </Link>
             </Button>
           </div>
