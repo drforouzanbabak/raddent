@@ -1,8 +1,7 @@
 // Snapshot of the reviews on https://www.facebook.com/FogorvosDentist/reviews.
 // Rendered on /reviews (and in its JSON-LD) so the text lives on our own
 // domain for SEO. Update by hand from time to time: paste new reviews at the
-// top, newest first, in the reviewer's original wording. Recommendations
-// with no text are left out.
+// top, newest first, in the reviewer's original wording.
 
 export type FacebookReview = {
   name: string;
@@ -12,7 +11,6 @@ export type FacebookReview = {
 };
 
 // Facebook shows this on the page header ("100% recommend (N reviews)").
-// Some recommendations have no text, so this is larger than the list.
 export const FACEBOOK_REVIEW_COUNT = 36;
 
 export const FACEBOOK_REVIEWS_URL =
@@ -62,6 +60,10 @@ export const FACEBOOK_REVIEWS: FacebookReview[] = [
     text: "A doktor ur es az asszisztens lany a ket legjobb szakember, es a ket legkedvesebb ember akit ismerek.\nKoszonom",
   },
   {
+    name: "József Kristóf",
+    text: "Nagyon kedves és empatikus orvos. Jó a légkör, szuper a csapat!",
+  },
+  {
     name: "Zoltán Toldi",
     text: "Nagyon kedves figyelmes precíz profi a Doktorúr és asszisztens mindenkinek nyugodt szívvel ajánlom",
   },
@@ -82,6 +84,14 @@ export const FACEBOOK_REVIEWS: FacebookReview[] = [
     text: "Nagyon kedves ,lelkiismeretes és alapos. Niki is egy tünemény,segítőkész. Csak ajánlani tudom .",
   },
   {
+    name: "Zsuzsi Nagy",
+    text: "kedves, türelmes, lelkiismeretes orvos, csak ajánlani tudom, a legjobb!",
+  },
+  {
+    name: "Annamaria Urai",
+    text: "Fantasztikus fogorvos és fantasztikus ember\nMindenkinek szívből ajánlom!!!",
+  },
+  {
     name: "Mercédesz Káplár",
     text: "Nagyon örülök ,hogy a Doktor úrra esett a vàlasztásom.\nNagyon rettegtem a fogorvosoktól de Doktor úrnál semmitől se kell félni!\nNagyon precíz,figyelmes nagyon kellemesen teltek a kezelések és a végeredmény magáért beszél\nMindenkinek ajánlom",
   },
@@ -100,6 +110,10 @@ export const FACEBOOK_REVIEWS: FacebookReview[] = [
   {
     name: "Gabriella Ny",
     text: "Kedves, türelmes, lelkiismeretes és nagyon hozzáértő fogorvos\nnagyon alapos és fájdalommentes munkát végez, emellett pedig a jókedve is mindig töretlen.",
+  },
+  {
+    name: "Rozgits Károly",
+    text: "Köszönöm szépen a Doktor úrnak, hogy megmentette a fogalmat!",
   },
   {
     name: "Patkó-Boncidai Csilla",
@@ -138,6 +152,10 @@ export const FACEBOOK_REVIEWS: FacebookReview[] = [
   {
     name: "Kiss Zoltán",
     text: "Aggódtam, hogy elvesztem a fogam, amelyből kiesett a tömés. Azonban a doktor úr épített helyette egy új fogat. Köszönöm!",
+  },
+  {
+    name: "Marian Polivcsák",
+    text: "Nagyon kedves! Jó fogorvos!",
   },
   {
     name: "Edina Tóthné Balogh",
