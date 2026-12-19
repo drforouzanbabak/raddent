@@ -11,6 +11,7 @@ const ROUTES: Array<{
   { path: "/appointment", changeFrequency: "monthly", priority: 0.9 },
   { path: "/prices", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "yearly", priority: 0.7 },
+  { path: "/reviews", changeFrequency: "monthly", priority: 0.7 },
   { path: "/faq", changeFrequency: "yearly", priority: 0.6 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },

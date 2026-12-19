@@ -202,6 +202,15 @@ export const MESSAGES = {
       ctaSubtitle:
         "A 45-minute consultation, a digital scan, and an honest plan. No upsell. No pressure.",
     },
+    reviewsPage: {
+      eyebrow: "Patient reviews",
+      title: "What our patients say about RadDent.",
+      subtitle:
+        "Every review below was written by a real patient on our Facebook page. Read what they say about their treatment with Dr Forouzan Babak and the team in Szigetszentmiklós.",
+      recommendSummary: "100% recommend ({count} reviews on Facebook)",
+      recommends: "Recommends RadDent",
+      viewOnFacebook: "View on Facebook",
+    },
     about: {
       eyebrow: "About",
       title: "Meet Dr Babak Forouzan.",
@@ -648,6 +657,15 @@ export const MESSAGES = {
       ctaTitle: "Foglalja le első látogatását.",
       ctaSubtitle:
         "45 perces konzultáció, digitális szkennelés és őszinte terv. Nincs ráerőltetés. Nincs nyomás.",
+    },
+    reviewsPage: {
+      eyebrow: "Páciensvélemények",
+      title: "Mit mondanak pácienseink a RadDentről.",
+      subtitle:
+        "Az alábbi véleményeket valódi pácienseink írták a Facebook-oldalunkon. Olvassa el, milyen tapasztalataik voltak Dr. Forouzan Babakkal és csapatával Szigetszentmiklóson.",
+      recommendSummary: "100%-ban ajánlják ({count} vélemény a Facebookon)",
+      recommends: "Ajánlja a RadDentet",
+      viewOnFacebook: "Megnézem a Facebookon",
     },
     about: {
       eyebrow: "Rólam",
