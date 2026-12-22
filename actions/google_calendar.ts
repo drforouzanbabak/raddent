@@ -5,6 +5,7 @@ import {
   type NotificationLang,
 } from "@/lib/notification-lang";
 import { buildBudapestISO } from "@/lib/budapest-time";
+import { isBeforeFirstBookableDate } from "@/lib/site-config";
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar"];
 
@@ -317,6 +318,10 @@ export const getCalendarEventsForDate = async (date: string) => {
 export type DaySlot = { time: string; available: boolean };
 
 export const getDaySlots = async (date: string): Promise<DaySlot[]> => {
+  if (isBeforeFirstBookableDate(date)) {
+    return [];
+  }
+
   const schedule = await getWeeklySchedule();
   const daySchedule = schedule[weekdayFromIso(date)];
 

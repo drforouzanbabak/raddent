@@ -4,6 +4,7 @@ import { sendEmail } from "@/lib/functions";
 import { normalizeNotificationLang } from "@/lib/notification-lang";
 import { doctorApprovalEmail } from "@/lib/email-templates";
 import { signAppointmentToken } from "@/lib/appointment-token";
+import { isBeforeFirstBookableDate } from "@/lib/site-config";
 
 type RequestBody = {
   firstName: string;
@@ -38,6 +39,13 @@ export async function POST(request: Request) {
     ) {
       return NextResponse.json(
         { message: "Missing required appointment fields." },
+        { status: 400 },
+      );
+    }
+
+    if (isBeforeFirstBookableDate(body.date)) {
+      return NextResponse.json(
+        { message: "This date is not available for online booking." },
         { status: 400 },
       );
     }

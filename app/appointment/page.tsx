@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/popover";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { cn } from "@/lib/utils";
-import { CLINIC } from "@/lib/site-config";
+import { CLINIC, FIRST_BOOKABLE_DATE } from "@/lib/site-config";
 import { useT, useLanguage } from "@/components/language-provider";
 
 type FormState = {
@@ -72,10 +72,18 @@ export default function AppointmentPage() {
   const { lang } = useLanguage();
   const [form, setForm] = useState<FormState>(initialFormState);
   const today = new Date();
+  // Earliest day patients can pick: today, or a later holiday-closure end.
+  const earliestDay = (() => {
+    const start = new Date(today);
+    start.setHours(0, 0, 0, 0);
+    if (!FIRST_BOOKABLE_DATE) return start;
+    const first = parseIsoDate(FIRST_BOOKABLE_DATE);
+    return first > start ? first : start;
+  })();
   const [weekStart, setWeekStart] = useState(() => {
-    const day = today.getDay();
-    const monday = new Date(today);
-    monday.setDate(today.getDate() - ((day + 6) % 7));
+    const day = earliestDay.getDay();
+    const monday = new Date(earliestDay);
+    monday.setDate(earliestDay.getDate() - ((day + 6) % 7));
     monday.setHours(0, 0, 0, 0);
     return monday;
   });
@@ -127,14 +135,13 @@ export default function AppointmentPage() {
     const normalizedDay = new Date(day);
     normalizedDay.setHours(0, 0, 0, 0);
 
-    const todayStart = new Date(today);
-    todayStart.setHours(0, 0, 0, 0);
-
-    return normalizedDay < todayStart;
+    return normalizedDay < earliestDay;
   };
 
-  const currentWeekStart = new Date(today);
-  currentWeekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const currentWeekStart = new Date(earliestDay);
+  currentWeekStart.setDate(
+    earliestDay.getDate() - ((earliestDay.getDay() + 6) % 7),
+  );
   currentWeekStart.setHours(0, 0, 0, 0);
 
   const maxWeekStart = new Date(today);

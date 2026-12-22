@@ -11,6 +11,13 @@ const resolveSiteUrl = () => {
 
 export const SITE_URL = resolveSiteUrl();
 
+// Online booking is closed before this date (YYYY-MM-DD, Budapest time),
+// e.g. for a holiday closure. Set to "" to disable.
+export const FIRST_BOOKABLE_DATE: string = "2027-01-04";
+
+export const isBeforeFirstBookableDate = (isoDate: string) =>
+  FIRST_BOOKABLE_DATE !== "" && isoDate < FIRST_BOOKABLE_DATE;
+
 export const CLINIC = {
   name: "RadDent",
   alternateName: "Rad Dent",
